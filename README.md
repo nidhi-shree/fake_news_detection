@@ -1,18 +1,43 @@
 
-# Fake News Detection using DistilBERT and Transfer Learning
-
+# Veritas: Fake News Detection using DistilBERT and Transfer Learning
 ![Python Version](https://img.shields.io/badge/python-3.8%2B-blue)
 ![Library](https://img.shields.io/badge/lib-HuggingFace%20Transformers-yellow)
 ![Framework](https://img.shields.io/badge/framework-PyTorch-red)
 
 
 ## 📖 Summary
-The proliferation of misinformation ("fake news") on digital platforms poses a significant challenge to society. This project utilizes state-of-the-art Natural Language Processing (NLP) techniques to automate the detection of deceptive news articles.
 
-By fine-tuning a pre-trained **DistilBERT** model, this system achieves **99.72% accuracy** on benchmark datasets. The project demonstrates the effectiveness of Transfer Learning in classifying long-form text sequences with high computational efficiency.
+**Veritas** is an intelligent web application designed to combat misinformation ("fake news") on digital platforms. Utilizing state-of-the-art Natural Language Processing (NLP), Veritas offers a multi-layered approach to verifying news authenticity.
+
+By fine-tuning a pre-trained **DistilBERT** model, this system achieves **99.72% accuracy** on benchmark datasets, combining deep learning predictions with explainable AI and source reliability scoring.
 
 ---
+## 📸 App Screenshots
 
+| Real News Detection | Fake News Detection |
+| :---: | :---: |
+| ![Real News](screenshots/result1.png) | ![Fake News](screenshots/result2.png) |
+
+---
+## 🏗️ The Veritas Architecture (3-Layer Pipeline)
+Unlike simple classifiers, Veritas employs a robust **3-Layer Verification System** to ensure high confidence in results:
+
+### 1. The Prediction Layer (Deep Learning)
+* **Engine:** Fine-tuned **DistilBERT** (`distilbert-base-uncased`).
+* **Function:** Analyzes the semantic context and linguistic patterns of the news text.
+* **Outcome:** Provides a raw probability score (e.g., "99% Fake").
+
+### 2. The Explainability Layer (XAI)
+* **Engine:** **LIME** (Local Interpretable Model-agnostic Explanations) & Attention Maps.
+* **Function:** Opens the "black box" by highlighting specific keywords and phrases that triggered the decision.
+* **Outcome:** Users see *why* an article was flagged (e.g., excessive use of clickbait words).
+
+### 3. The Reliability Layer (Source Verification)
+* **Engine:** Custom `Reliability Scorer` & Domain Analysis.
+* **Function:** Cross-references the news source against known databases of reputable vs. non-reputable domains.
+* **Outcome:** Adds a "Trust Score" context to the text-based prediction.
+
+---
 ## 📂 Dataset Information
 The model was trained on a robust corpus aggregated from two distinct Kaggle sources to ensure linguistic diversity and reduce domain-specific overfitting.
 
