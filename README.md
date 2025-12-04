@@ -164,7 +164,6 @@ print(predict_news(sample_text))
   * **Dataset Authors:** Clément Bisaillon and Jruvika.
 
 -----
-
 **Author:** Nidhishree N
 
-```
+-----
