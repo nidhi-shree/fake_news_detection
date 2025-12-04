@@ -1,0 +1,66 @@
+--- Python ---
+
+pycache/
+*.py[cod]
+*$py.class
+
+--- Virtual Environments ---
+
+venv/
+env/
+.env
+.venv/
+
+--- Machine Learning & Large Models ---
+
+Ignore large model weights to prevent repo bloat (use Git LFS if needed)
+
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.h5
+*.ckpt
+
+If you downloaded specific models into the models/ folder, ignore the heavy files
+
+but keep the folder structure or python scripts inside it
+
+models/*
+!models/*.py
+!models/model_loader.py
+
+Optional: If you want to commit config files but not weights:
+
+!models/.json
+!models/.txt
+
+--- Datasets ---
+
+Ignore raw data csv/txt files
+
+datasets/
+data/
+*.csv
+*.tsv
+
+--- IDE Settings (VS Code, PyCharm, etc.) ---
+
+.vscode/
+.idea/
+*.swp
+
+--- OS Generated Files ---
+
+.DS_Store
+Thumbs.db
+
+--- Logs & Databases ---
+
+*.log
+*.sqlite3
+instance/
+
+--- Jupyter Notebooks ---
+
+.ipynb_checkpoints

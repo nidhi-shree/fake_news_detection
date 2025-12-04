@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veritas | Intelligence Engine</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="noise-overlay"></div>
+  <div class="glow-backdrop" id="main-backdrop"></div>
+
+  <div class="app-container">
+    
+    <header class="glass-panel nav-bar">
+      <div class="brand">
+        <div class="logo-mark"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="brand-text">
+          <h1>VERITAS <span class="version">PRO</span></h1>
+          <span class="tagline">Neural Verification Engine</span>
+        </div>
+      </div>
+      <div class="system-status">
+        <div class="status-dot"></div>
+        <span>SYSTEM OPERATIONAL</span>
+      </div>
+    </header>
+
+    <main class="grid-layout">
+      
+      <section class="glass-panel input-section">
+        <div class="panel-header">
+          <h2><i class="fa-solid fa-terminal"></i> Data Ingestion</h2>
+        </div>
+        
+        <div class="form-group">
+          <label>Source URL (Forensics)</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-link input-icon"></i>
+            <input type="text" id="urlInput" placeholder="https://..." class="glass-input code-font">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Content Analysis (NLP)</label>
+          <textarea id="textInput" placeholder="Paste article text for semantic verification..." class="glass-input textarea-tall"></textarea>
+        </div>
+
+        <div class="controls-row">
+          <label class="toggle-switch">
+            <input type="checkbox" id="liveCheckToggle" checked>
+            <span class="slider"></span>
+            <span class="label-text">Live Web Cross-Ref</span>
+          </label>
+
+          <button id="analyzeBtn" class="action-btn">
+            <span id="btnText">EXECUTE ANALYSIS</span>
+            <div id="btnLoader" class="loader hidden"></div>
+          </button>
+        </div>
+      </section>
+
+      <section class="results-section">
+        
+        <div class="glass-panel verdict-banner" id="verdict-banner">
+          <div class="verdict-content">
+            <span class="verdict-label">ASSESSMENT</span>
+            <h1 id="main-verdict">PENDING INPUT</h1>
+          </div>
+          <div class="verdict-score">
+            <span id="confidence-val">--</span>
+            <small>CONFIDENCE</small>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          
+          <div class="glass-panel widget-card" id="card-forensics">
+            <div class="widget-head">
+              <i class="fa-solid fa-globe"></i> <span>Source Origin</span>
+            </div>
+            <div class="widget-body">
+              <div class="metric-row">
+                <span>Domain Age</span>
+                <strong id="domain-age" class="code-font">--</strong>
+              </div>
+              <div class="metric-row">
+                <span>Reputation</span>
+                <strong id="domain-rep" class="code-font">--</strong>
+              </div>
+              <div class="status-pill gray" id="forensics-badge">Unknown</div>
+            </div>
+          </div>
+
+          <div class="glass-panel widget-card full-width" id="card-live">
+            <div class="widget-head">
+              <i class="fa-solid fa-satellite-dish"></i> <span>Live Corroboration</span>
+            </div>
+            <div class="widget-body scroll-y">
+              <p id="live-msg" class="muted-text">Waiting for search query...</p>
+              <ul class="live-list" id="live-sources"></ul>
+            </div>
+          </div>
+
+          <div class="glass-panel widget-card full-width actions-widget">
+            <div class="widget-head">
+              <i class="fa-solid fa-code-branch"></i> <span>Deep Dive</span>
+            </div>
+            <div class="action-grid">
+              <button class="secondary-btn" id="showGradBtn" disabled>
+                <i class="fa-solid fa-highlighter"></i> Semantic Gradients
+              </button>
+              <button class="secondary-btn" id="showAttnBtn" disabled>
+                <i class="fa-solid fa-layer-group"></i> Attention Map
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="glass-panel explain-drawer hidden" id="explainSection">
+        <div class="drawer-header">
+          <h3>Neural Interpretability</h3>
+          <button id="closeExplain" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="viz-block">
+          <h4>Token Importance (Saliency)</h4>
+          <div id="gradContainer" class="token-grid code-font"></div>
+        </div>
+
+        <div class="viz-block">
+          <h4>Attention Heatmap</h4>
+          <canvas id="attnCanvas"></canvas>
+        </div>
+      </section>
+
+    </main>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
