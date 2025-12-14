@@ -190,6 +190,6 @@ print(predict_news(sample_text))
 
 -----
 **Authors:** 
-Nidhishree N
-Sumadhura M
+* Nidhishree N
+* Sumadhura M
 -----
